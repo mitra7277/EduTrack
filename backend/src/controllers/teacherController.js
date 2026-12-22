@@ -100,7 +100,10 @@ export const getTeacher = async (req, res) => {
 // ✅ Create Teacher (Admin)
 export const createTeacher = async (req, res) => {
   try {
-    const { name, email, department, qualification, experience } = req.body;
+    const { name, email, department, qualification, experience, password } = req.body;
+    if (typeof password !== 'string' || password.length < 12) {
+      return res.status(400).json({ success: false, message: 'Choose an initial password of at least 12 characters.' });
+    }
 
     if (!name || !email || !department) {
       return res.status(400).json({
@@ -123,7 +126,7 @@ export const createTeacher = async (req, res) => {
       department,
       qualification: qualification || '',
       experience: experience || 0,
-      password: 'default@123', // Default password - should be changed on first login
+      password,
     });
 
     await teacher.save();

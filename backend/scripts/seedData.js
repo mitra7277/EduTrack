@@ -11,7 +11,7 @@ import Teacher from '../src/models/Teacher.model.js';
 import Student from '../src/models/Student.model.js';
 import Subject from '../src/models/Subject.model.js';
 import Result from '../src/models/Result.model.js';
-import generateToken from '../src/utils/generateToken.js';
+const demoPassword = process.env.DEMO_TEACHER_PASSWORD;
 
 // ============================================
 // DATABASE CONNECTION
@@ -33,7 +33,7 @@ const teachers = [
   {
     name: 'Dr. Rajesh Kumar',
     email: 'rajesh.kumar@edutrack.com',
-    password: 'Teacher@123',
+    password: demoPassword,
     department: 'Computer Science',
     phone: '9876543210',
     qualification: 'Ph.D. in Computer Science',
@@ -42,7 +42,7 @@ const teachers = [
   {
     name: 'Prof. Priya Sharma',
     email: 'priya.sharma@edutrack.com',
-    password: 'Teacher@123',
+    password: demoPassword,
     department: 'Mathematics',
     phone: '9876543211',
     qualification: 'M.Tech in Mathematics',
@@ -51,7 +51,7 @@ const teachers = [
   {
     name: 'Dr. Arun Patel',
     email: 'arun.patel@edutrack.com',
-    password: 'Teacher@123',
+    password: demoPassword,
     department: 'Physics',
     phone: '9876543212',
     qualification: 'Ph.D. in Physics',
@@ -60,7 +60,7 @@ const teachers = [
   {
     name: 'Ms. Sneha Gupta',
     email: 'sneha.gupta@edutrack.com',
-    password: 'Teacher@123',
+    password: demoPassword,
     department: 'English',
     phone: '9876543213',
     qualification: 'M.A. in English Literature',
@@ -214,7 +214,7 @@ const seedDatabase = async () => {
     // SEED TEACHERS
     // ============================================
     console.log('\n📚 Creating teachers...');
-    const createdTeachers = await Teacher.insertMany(teachers);
+    const createdTeachers = await Teacher.create(teachers);
     console.log(`✅ ${createdTeachers.length} teachers created`);
     createdTeachers.forEach((teacher) => {
       console.log(`   - ${teacher.name} (${teacher.email})`);
@@ -305,33 +305,7 @@ const seedDatabase = async () => {
 
     // ============================================
     // GENERATE TEST TOKENS
-    // ============================================
-    console.log('\n🔐 Generating test tokens...');
-    console.log('\n' + '='.repeat(60));
-    console.log('TEST CREDENTIALS & TOKENS');
-    console.log('='.repeat(60));
-
-    createdTeachers.forEach((teacher) => {
-      const token = generateToken(teacher._id);
-      console.log(`\n👨‍🏫 ${teacher.name}`);
-      console.log(`   Email: ${teacher.email}`);
-      console.log(`   Password: Teacher@123`);
-      console.log(`   Token: ${token}`);
-    });
-
-    console.log('\n' + '='.repeat(60));
-    console.log('SUMMARY');
-    console.log('='.repeat(60));
-    console.log(`✅ Teachers created: ${createdTeachers.length}`);
-    console.log(`✅ Students created: ${createdStudents.length}`);
-    console.log(`✅ Subjects created: ${createdSubjects.length}`);
-    console.log(`✅ Results created: ${createdResults.length}`);
-    console.log('\n✨ Database seeding completed successfully!');
-    console.log('\n📌 Next steps:');
-    console.log('   1. Copy a token from above');
-    console.log('   2. Use it in Postman with Authorization: Bearer <token>');
-    console.log('   3. Test the API endpoints');
-    console.log('   4. View results at: http://localhost:5000/api/results');
+    console.log('Local sample data ready.');
 
   } catch (error) {
     console.error('❌ Seeding error:', error.message);
@@ -349,6 +323,9 @@ const seedDatabase = async () => {
 // RUN SEEDING
 // ============================================
 const main = async () => {
+  if (!demoPassword || process.env.NODE_ENV === 'production' || process.env.ALLOW_DEMO_RESET !== 'yes') {
+    throw new Error('Configure a disposable demo database, ALLOW_DEMO_RESET and DEMO_TEACHER_PASSWORD');
+  }
   await connectDB();
   await seedDatabase();
 };

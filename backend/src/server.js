@@ -23,6 +23,7 @@ app.get('/', (req, res) => {
   });
 });
 
+if (!process.env.JWT_SECRET?.trim()) throw new Error('Set JWT_SECRET before starting the server');
 const PORT = process.env.PORT || 5000;
 const NODE_ENV = process.env.NODE_ENV || 'development';
 

@@ -218,6 +218,18 @@ export default function TeacherManagement() {
                   />
                 </div>
 
+                {!editingId && (
+                  <div>
+                    <label htmlFor='initial-password' className='block text-sm font-semibold text-gray-700 mb-2'>
+                      Initial password *
+                    </label>
+                    <input id='initial-password' type='password' autoComplete='new-password'
+                      name='password' value={formData.password || ''} onChange={handleChange}
+                      className='w-full px-4 py-2 border border-gray-300 rounded-lg'
+                      minLength={12} required />
+                  </div>
+                )}
+
                 <div>
                   <label className='block text-sm font-semibold text-gray-700 mb-2'>
                     Department *

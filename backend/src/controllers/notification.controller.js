@@ -5,8 +5,8 @@ import nodemailer from 'nodemailer';
 const emailConfig = {
   service: 'gmail',
   auth: {
-    user: process.env.EMAIL_USER || 'your-email@gmail.com',
-    pass: process.env.EMAIL_PASSWORD || 'your-password',
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASSWORD,
   },
 };
 
@@ -60,7 +60,7 @@ export const sendNotification = async (req, res) => {
 // Send email
 const sendEmail = async (email, subject, message) => {
   const mailOptions = {
-    from: process.env.EMAIL_USER || 'edutrack@gmail.com',
+        from: process.env.EMAIL_USER,
     to: email,
     subject: `EduTrack: ${subject}`,
     html: `

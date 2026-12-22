@@ -8,7 +8,7 @@ const serializeId = (value) => {
 };
 
 const generateToken = (subject, role = 'teacher', extra = {}) => {
-  const secret = process.env.JWT_SECRET || 'change_this_secret';
+  const secret = process.env.JWT_SECRET;
   const expiresIn = process.env.JWT_EXPIRES_IN || '1d';
 
   const payload =
@@ -25,9 +25,7 @@ const generateToken = (subject, role = 'teacher', extra = {}) => {
           ...extra,
         };
 
-  if (!process.env.JWT_SECRET) {
-    console.warn('JWT_SECRET is not defined. Using a development fallback. Set JWT_SECRET in .env for production.');
-  }
+  if (!secret?.trim()) throw new Error('JWT_SECRET is required');
 
   return jwt.sign(payload, secret, {
     expiresIn,

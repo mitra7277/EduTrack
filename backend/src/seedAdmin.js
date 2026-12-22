@@ -3,13 +3,14 @@ import connectDB from './config/db.js';
 import Teacher from './models/Teacher.model.js';
 
 const adminName = process.env.ADMIN_NAME || 'Admin';
-const adminEmail = process.env.ADMIN_EMAIL || 'admin@edutrack.com';
-const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@123';
+const adminEmail = process.env.ADMIN_EMAIL;
+const adminPassword = process.env.ADMIN_PASSWORD;
 const adminDepartment = process.env.ADMIN_DEPARTMENT || 'Administration';
 const adminRole = process.env.ADMIN_ROLE || 'admin';
 const forceUpdate = process.argv.includes('--force') || process.env.FORCE_ADMIN === 'true';
 
 const createAdmin = async () => {
+  if (!adminEmail || !adminPassword) throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD first');
   await connectDB();
 
   const existing = await Teacher.findOne({ email: adminEmail });
@@ -43,7 +44,6 @@ const createAdmin = async () => {
     console.log(`✅ Created admin user: ${adminEmail}`);
   }
 
-  console.log('✔️  Admin seed complete. Use the configured email and password to sign in.');
   process.exit(0);
 };
 
