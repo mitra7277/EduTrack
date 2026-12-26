@@ -1,160 +1,54 @@
-# EduTrack - Student Result Management & Analysis System
+# EduTrack
 
-A production-ready MERN stack application for managing student results, analyzing performance, and tracking academic progress.
+Full-stack academic records application for attendance, exam results, student analytics and report generation.
 
-## 🚀 Features
+EduTrack brings attendance and exam results into the same application so teachers can review a student’s progress and generate reports without combining separate spreadsheets.
 
-- **Teacher Authentication**: Secure register/login with JWT
-- **Student Management**: Add, update, delete students with filters by semester & branch
-- **Subject Management**: Manage subjects per semester with teacher assignments
-- **Result Entry**: Enter marks (Sessional, PUT, Final) with auto-grade calculation
-- **Analytics**: 
-  - Student-wise performance tracking
-  - Subject-wise averages
-  - Semester comparison
-  - Top performers leaderboard
-- **Responsive UI**: Tailwind CSS with charts using Recharts
-- **Protected Routes**: JWT-based access control
+## How it works
 
-## 🛠️ Tech Stack
+- React forms collect student, attendance and result data.
+- Express routes apply authentication and role checks before controller logic.
+- Mongoose models persist records in MongoDB. Reporting and analytics have dedicated controllers.
 
-**Backend**
-- Node.js with Express.js
-- MongoDB with Mongoose
-- JWT Authentication with bcryptjs
-- Morgan for logging
+```mermaid
+flowchart TD
+    F[React dashboard] --> A[Express routes]
+    A --> M[Authentication and roles]
+    M --> C[Controllers]
+    C <--> D[(MongoDB)]
+    C --> R[Reports and analytics]
+```
 
-**Frontend**
-- React 18 with Vite
-- React Router for navigation
-- Axios for API calls
-- Tailwind CSS for styling
-- Recharts for data visualization
+## Run locally
 
-## 📦 Installation
+Use Node.js 22 and a local MongoDB instance. Follow [local setup](LOCAL_SETUP.md) to prepare `backend/.env` from the example. Set a local `MONGO_URI`, a fresh private `JWT_SECRET` and the frontend origin in `CLIENT_URL`. From the repository root, open two terminals.
 
-### Backend Setup
-```bash
+**API**
+
+```sh
 cd backend
-npm install
-```
-
-### Frontend Setup
-```bash
-cd frontend
-npm install
-```
-
-## ⚙️ Environment Variables
-
-Create `.env` file in the backend directory:
-```
-PORT=5000
-MONGO_URI=your_mongodb_atlas_uri
-JWT_SECRET=your_jwt_secret_key
-JWT_EXPIRES_IN=7d
-```
-
-## 🚀 Running the Application
-
-### Start Backend
-```bash
-cd backend
+npm ci
 npm run dev
 ```
-Server runs on `http://localhost:5000`
 
-### Start Frontend
-```bash
+**Dashboard**
+
+```sh
 cd frontend
+npm ci
 npm run dev
 ```
-Application runs on `http://localhost:5173`
 
-## 📚 API Endpoints
+Use the Vite URL printed in the terminal and the API on port 5000. Use synthetic records in a disposable database. The demo reset script is unnecessary for startup.
 
-### Authentication
-- `POST /api/auth/register` - Register teacher
-- `POST /api/auth/login` - Login teacher
-- `GET /api/auth/profile` - Get profile (protected)
+## Verify the result
 
-### Students
-- `POST /api/students` - Add student (protected)
-- `GET /api/students` - Get all students (with filters)
-- `GET /api/students/:id` - Get single student
-- `PUT /api/students/:id` - Update student (protected)
-- `DELETE /api/students/:id` - Delete student (protected)
+Check `GET /health` on the API, run `node --test backend/test/token.test.js` from the root and `npm run build` from the frontend. The token test checks required configuration, role claims and expiry without touching MongoDB.
 
-### Subjects
-- `POST /api/subjects` - Add subject (protected)
-- `GET /api/subjects` - Get all subjects
-- `GET /api/subjects/:id` - Get single subject
-- `PUT /api/subjects/:id` - Update subject (protected)
-- `DELETE /api/subjects/:id` - Delete subject (protected)
+## Code guide
 
-### Results
-- `POST /api/results` - Add result (protected)
-- `GET /api/results` - Get all results
-- `GET /api/results/:id` - Get single result
-- `PUT /api/results/:id` - Update result (protected)
-- `DELETE /api/results/:id` - Delete result (protected)
+Inspect [authentication](backend/src/middlewares/rbacMiddleware.js), [attendance](backend/src/controllers/attendance.controller.js), [analytics](backend/src/controllers/analytics.controller.js) and [reports](backend/src/controllers/report.controller.js).
 
-### Analytics
-- `GET /api/analytics/student/:studentId` - Student performance
-- `GET /api/analytics/subject-averages` - Subject averages
-- `GET /api/analytics/semester/:studentId` - Semester comparison
-- `GET /api/analytics/top-performers` - Top performers list
+## Scope
 
-## 🧪 Testing with Postman/Hoppscotch
-
-1. Register a teacher first
-2. Use the returned token in Authorization header: `Bearer <token>`
-3. Test all endpoints with proper request bodies
-
-## 📋 Project Structure
-
-```
-EduTrack/
-├── backend/
-│   ├── src/
-│   │   ├── app.js
-│   │   ├── server.js
-│   │   ├── config/db.js
-│   │   ├── models/
-│   │   ├── controllers/
-│   │   ├── routes/
-│   │   ├── middlewares/
-│   │   └── utils/
-│   └── package.json
-│
-├── frontend/
-│   ├── src/
-│   │   ├── pages/
-│   │   ├── services/api.js
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   └── package.json
-│
-└── README.md
-```
-
-## 🔐 Security Features
-
-- Password hashing with bcryptjs
-- JWT token-based authentication
-- Protected API routes
-- CORS enabled
-- Input validation
-
-## 📦 Deployment
-
-**Backend**: Ready for Render, Railway, or Heroku
-**Frontend**: Ready for Vercel, Netlify, or GitHub Pages
-
-## 📝 License
-
-MIT License - Feel free to use this project
-
-## 👨‍💻 Author
-
-EduTrack Team
+Email delivery and database-backed user flows need separate integration checks. The local token test and frontend build do not exercise those services.
